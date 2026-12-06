@@ -176,7 +176,8 @@
 </main>
 
 <script>
-  const API = "/api";
+  const API = "https://api.openweathermap.org/data/2.5";
+  const API_KEY = "e4ca3e0e4fdbfe00c4961d339b76bb9d";
   const $ = (id) => document.getElementById(id);
 
   let city = "Mumbai";
@@ -208,7 +209,7 @@
   const say = (t) => ($("message").textContent = t);
 
   async function get(path, q) {
-    const res = await fetch(`${API}/${path}?q=${encodeURIComponent(q)}`);
+    const res = await fetch(`${API}/${path}?q=${encodeURIComponent(q)}&units=metric&appid=${API_KEY}`);
     const json = await res.json();
     if (!res.ok) {
       if (res.status === 404) throw new Error(`City "${q}" not found.`);
